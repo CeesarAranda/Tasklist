@@ -1,0 +1,95 @@
+<!-- Extendemos de la plantilla base que contiene la estructura HTML común -->
+{% extends 'base.html' %}
+
+<!-- Bloque de contenido que se insertará en la plantilla base -->
+{% block content %}
+<!-- Contenedor principal del dashboard -->
+<div class="dashboard-container">
+    <!-- Barra lateral (Sidebar) -->
+    <aside class="sidebar">
+        <!-- Logo y nombre de la aplicación -->
+        <div class="logo">
+            <span class="material-icons">task_alt</span>
+            <h2>Gestor de Tareas</h2>
+        </div>
+
+        <!-- Información del usuario -->
+        <div style="padding: 15px; background: #f0ebfa; border-radius: 8px; margin-bottom: 20px;">
+            <p style="margin: 0; color: #666; font-size: 0.9em;">Usuario:</p>
+            <p id="nombre-usuario" style="margin: 5px 0 0 0; font-weight: 500; color: var(--primary-color);">Cargando...
+            </p>
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav>
+            <a href="#" class="active"><span class="material-icons">dashboard</span> Tablero</a>
+            <a href="#" onclick="cerrarSesion()"><span class="material-icons">logout</span> Cerrar Sesión</a>
+        </nav>
+
+        <!-- Tarjeta de estadísticas con gráfica -->
+        <div class="stats-card">
+            <h3>Resumen</h3>
+            <!-- Canvas donde se dibujará la gráfica de Chart.js -->
+            <canvas id="grafica-tareas"></canvas>
+        </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- Encabezado con título y botón para agregar tarea -->
+        <header>
+            <h1>Mis Tareas</h1>
+            <button class="add-task-btn" onclick="abrirModal()">
+                <span class="material-icons">add</span> Nueva Tarea
+            </button>
+        </header>
+
+        <!-- Grid que contiene la lista de tareas y el calendario -->
+        <div class="dashboard-grid">
+            <!-- Sección de lista de tareas -->
+            <div class="task-section">
+                <h3>Próximas Tareas</h3>
+                <!-- Lista donde se insertarán las tareas dinámicamente con JavaScript -->
+                <ul id="lista-tareas" class="task-list">
+                    <!-- Las tareas se cargarán aquí mediante JavaScript -->
+                </ul>
+            </div>
+
+            <!-- Sección del calendario -->
+            <div class="calendar-section">
+                <!-- Div donde FullCalendar se inicializará -->
+                <div id="calendario"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal (ventana emergente) para agregar nueva tarea -->
+<div id="modal-tarea" class="modal">
+    <div class="modal-content">
+        <!-- Botón X para cerrar el modal -->
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2>Agregar Nueva Tarea</h2>
+        <!-- Formulario para crear tarea -->
+        <form id="formulario-nueva-tarea">
+            <!-- Campo para el título -->
+            <div class="form-group">
+                <label>Nombre</label>
+                    <input type="text" id="titulo-tarea" required>
+            </div>
+            <!-- Campo para la descripción -->
+            <div class="form-group">
+                <label>Descripción</label>
+                <textarea id="descripcion-tarea"></textarea>
+            </div>
+            <!-- Campo para fecha y hora de vencimiento -->
+            <div class="form-group">
+                <label>Fecha y Hora de Vencimiento</label>
+                <input type="datetime-local" id="fecha-vencimiento-tarea" required>
+            </div>
+            <!-- Botón para enviar el formulario -->
+            <button type="submit" class="submit-btn">Crear Tarea</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

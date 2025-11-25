@@ -1,0 +1,24 @@
+<!-- Extendemos de la plantilla base -->
+{% extends 'base.html' %}
+
+<!-- Bloque de contenido -->
+{% block content %}
+<!-- Contenedor centrado para el formulario de inicio de sesión -->
+<div class="auth-container">
+    <div class="auth-box">
+        <!-- Título de la página -->
+        <h2>Iniciar Sesión</h2>
+        <!-- Formulario de login -->
+        <form id="formulario-login">
+            <!-- Campo para el nombre de usuario -->
+            <input type="text" id="nombre-usuario" placeholder="Nombre de usuario" required>
+            <!-- Campo para la contraseña -->
+            <input type="password" id="contrasena" placeholder="Contraseña" required>
+            <!-- Botón para enviar el formulario -->
+            <button type="submit">Entrar</button>
+        </form>
+        <!-- Enlace para ir a la página de registro -->
+        <p>¿No tienes cuenta? <a href="/registro">Regístrate</a></p>
+    </div>
+</div>
+{% endblock %}
